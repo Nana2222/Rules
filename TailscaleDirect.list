@@ -1,0 +1,2 @@
+# Tailscale STUN 直连（NAT 穿透 / P2P 直连打洞，不可走代理）
+DST-PORT,3478
