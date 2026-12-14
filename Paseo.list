@@ -1,0 +1,8 @@
+# 1. Paseo 核心域名（主站 / Web 端 / 中继 / 插件市场）
+DOMAIN-SUFFIX,paseo.sh
+
+# 2. Paseo 备用与新版中继（Fly.io）
+DOMAIN,paseo-relay-next.fly.dev
+
+# 3. Paseo 服务端手机推送通知（Expo Push）
+DOMAIN-SUFFIX,exp.host
