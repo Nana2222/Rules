@@ -17,3 +17,8 @@ DOMAIN-SUFFIX,mengdetool.com
 DOMAIN-SUFFIX,itrmb.com
 DOMAIN-SUFFIX,dapanyuntu.com
 DOMAIN-SUFFIX,kelee.one
+
+# 自建节点与 DERP（防回环）
+DOMAIN,edge.lihuadaju.dpdns.org
+DOMAIN,cdn.lihuadaju.dpdns.org
+DOMAIN,derp-vmiss.lihuadaju.dpdns.org
