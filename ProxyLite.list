@@ -13,4 +13,5 @@ DOMAIN-KEYWORD,sharepoint
 # 4. Orca / Open-Meteo（零星无上游规则集域名）
 DOMAIN-SUFFIX,orca.dev
 DOMAIN-SUFFIX,orca.sh
+DOMAIN-SUFFIX,onorca.dev
 DOMAIN-SUFFIX,open-meteo.com
