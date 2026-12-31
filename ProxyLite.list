@@ -10,9 +10,7 @@ DOMAIN-SUFFIX,bing.com
 DOMAIN-KEYWORD,pikpak
 DOMAIN-KEYWORD,sharepoint
 
-# 4. Muse / Orca / Open-Meteo（公共规则集未覆盖）
-DOMAIN-SUFFIX,metaaivm.com
-DOMAIN-SUFFIX,muse.ai
+# 4. Orca / Open-Meteo（零星无上游规则集域名）
 DOMAIN-SUFFIX,orca.dev
 DOMAIN-SUFFIX,orca.sh
 DOMAIN-SUFFIX,open-meteo.com
