@@ -1,4 +1,11 @@
-# 机场订阅与官网
+# ============================================================
+# Direct.list — 自用直连规则集（全端共享：Loon / Mihomo）
+# 归口层级：第 1 层（常规分流）
+# 维护规范：新增条目须写明日期与用途，仅收常规直连域名
+# ============================================================
+
+# === 1. 自建域与机场订阅/官网直连 ===
+# 用途：个人主域及订阅面板官网走直连，避免订阅拉取走代理回环
 DOMAIN-SUFFIX,395313.xyz
 DOMAIN-SUFFIX,huyun.org
 DOMAIN-SUFFIX,huyun.top
@@ -7,10 +14,12 @@ DOMAIN-SUFFIX,cocoduck.live
 DOMAIN-SUFFIX,cocoduck.site
 DOMAIN-SUFFIX,cocoduck.org
 
-# IPTV 直播源（一行覆盖全部 feiyangdigital 等电视频道）
+# === 2. IPTV 直播源 ===
+# 用途：一行覆盖 feiyangdigital 等 IPTV 直播调度域直连
 DOMAIN-SUFFIX,ottdns.com
 
-# 影音与工具
+# === 3. 影音与常用工具直连 ===
+# 用途：Emby/小雅、工具站与规则源直连访问
 DOMAIN,emby.xiaoya.pro
 DOMAIN-SUFFIX,wise.cards
 DOMAIN-SUFFIX,mengdetool.com
@@ -18,10 +27,12 @@ DOMAIN-SUFFIX,itrmb.com
 DOMAIN-SUFFIX,dapanyuntu.com
 DOMAIN-SUFFIX,kelee.one
 
-# 自建节点与 DERP（防回环）
+# === 4. 自建节点与回落/DERP 域（2027-01-01，防回环）===
+# 用途：Vmiss 等自建出入口与 DERP 域名直连，防止代理链路自回环
 DOMAIN,edge.lihuadaju.dpdns.org
 DOMAIN,cdn.lihuadaju.dpdns.org
 DOMAIN,derp-vmiss.lihuadaju.dpdns.org
 
-# 国内云服务
+# === 5. 国内云服务补漏直连（2027-01-01）===
+# 用途：阿里云 OSS/CDN 及 API 走直连，避免上游规则集漏判绕行代理
 DOMAIN-SUFFIX,aliyuncs.com

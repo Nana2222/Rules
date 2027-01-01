@@ -1,16 +1,25 @@
+# ============================================================
+# ProxyLite.list — 自用轻量代理规则集（全端共享：Loon / Mihomo）
+# 归口层级：第 1 层（常规分流）
+# 维护规范：新增条目须写明日期与用途，仅收上游规则集未覆盖的零星海外域
+# ============================================================
 
-# 1. 节点与 IP 状态探测
+# === 1. 节点与 IP 状态探测 ===
+# 用途：代理出口 IP 归属与连通性检测
 DOMAIN-SUFFIX,api.ip.sb
 DOMAIN-SUFFIX,qichiyu.com
 
-# 2. 国际版服务与开发（防国内直连劫持）
+# === 2. 国际版服务与开发（防国内直连劫持）===
+# 用途：强制 Bing 走代理访问国际版，避免跳转国内版
 DOMAIN-SUFFIX,bing.com
 
-# 3. 影视与网盘中继（Pikpak / 小雅 / 肥羊海外源）
+# === 3. 影视与网盘中继（Pikpak / 小雅 / 肥羊海外源）===
+# 用途：海外网盘及 SharePoint 挂载中继加速
 DOMAIN-KEYWORD,pikpak
 DOMAIN-KEYWORD,sharepoint
 
-# 4. Orca / Open-Meteo（零星无上游规则集域名）
+# === 4. Orca 客户端与天气服务（2026-12 / 2027-01-01，零星无上游规则集域名）===
+# 用途：Orca 桌面/移动端及 Relay 域名（orca.dev / orca.sh / onorca.dev）与 Open-Meteo 天气 API
 DOMAIN-SUFFIX,orca.dev
 DOMAIN-SUFFIX,orca.sh
 DOMAIN-SUFFIX,onorca.dev

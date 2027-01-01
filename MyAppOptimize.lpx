@@ -1,0 +1,20 @@
+#!name = 自用App体验优化
+#!desc = 屏蔽国内主流 App 垃圾 PCDN/MCDN 节点与体验降级源（纯规则/明文 HTTP 拦截，零 MITM、零脚本，按需一键开关）
+#!author = Nana2222
+#!homepage = https://github.com/Nana2222/Rules
+#!date = 2027-01-01
+#!tag = 自用优化
+
+[Rule]
+# === B站（Bilibili）屏蔽 MCDN/PCDN 垃圾域名（2027-01-01）===
+# 原因：B 站优先下发跨网家宽 PCDN/MCDN 导致视频频繁卡顿 15-27s，秒拒后 1ms 自动回退官方 upos-sz-mirror*.bilivideo.com CDN
+DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
+DOMAIN-SUFFIX,szbdyd.com,REJECT
+
+[Rewrite]
+# === B站（Bilibili）屏蔽纯 IP 非标端口与 os=mcdn 明文分片（2027-01-01）===
+# 原因：B 站 playurlv3 会直接下发 http://<纯IP>:<8000/8196>/v1/resource/upgcxcode/...&os=mcdn 跨网垃圾源；
+# 放 [Rewrite] 层早于本地 GEOIP,CN,DIRECT 生效且无需 MITM，官方 CDN 路径为 /upgcxcode/ 且 os!=mcdn 零误伤
+^http:\/\/\d+\.\d+\.\d+\.\d+(?::\d+)?\/v1\/resource\/upgcxcode\/ reject
+^https?:\/\/[^\/]+\/.*[?&]os=mcdn(?:&|$) reject
