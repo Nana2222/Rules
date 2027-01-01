@@ -9,7 +9,7 @@
 | 层级 | 职责定位 | 托管位置 | 适用终端 | 变更与回滚方式 |
 | :--- | :--- | :--- | :--- | :--- |
 | **第 1 层：常规分流** | 上游规则集未覆盖或需显式指定的直连 / 代理域名 | 本仓库 `Direct.list`、`ProxyLite.list` | 全端共享（手机 Loon + 旁路由 Mihomo + 桌面/便携端裸核） | 修改仓库并推送，各端按订阅刷新或热刷生效 |
-| **第 2 层：App 体验优化 / PCDN 拦截** | 全 App 通用禁用 QUIC（`PROTOCOL,QUIC,REJECT`）防黑洞 + 屏蔽国内主流 App 垃圾 PCDN/MCDN 节点（纯规则 / 明文 HTTP 拦截，零 MITM、零脚本） | 本仓库 `MyAppOptimize.lpx` | 手机 Loon 独立插件 | 在 Loon 插件列表中一键开关或更新插件 |
+| **第 2 层：App 体验优化 / PCDN 拦截** | 全 App 通用禁用 QUIC（`PROTOCOL,QUIC,REJECT`）防黑洞 + 屏蔽国内主流 App 垃圾 PCDN/MCDN 节点（纯规则 / 明文 HTTP 拦截，零 MITM、零脚本） | 本仓库 `RejectPCDN.list`、`MyAppOptimize.lpx` | 三端 Mihomo（通过 `Clash.yaml` 统一继承 `RejectPCDN.list`）+ 手机 Loon 独立插件（`MyAppOptimize.lpx` 保持同源口径） | 修改 `RejectPCDN.list` 热刷三端；Loon 插件列表一键开关或更新 |
 | **第 3 层：纠偏白名单（压制第三方插件误杀）** | 压过第三方去广告 / HTTPDNS 拦截插件造成的误伤，以及本机基础直连/组网规则 | 手机 Loon 本地 `[Rule]` 顶部 + 本文档台账 | 手机 Loon 本地配置 | 因 Loon 引擎优先级为 `local > plugin > subscription > FINAL`，置顶本地规则即可精准压制插件误杀 |
 
 > **安全边界**：本仓库为**公开仓库**。严禁在任何文件或提交记录中写入私密 Tailnet 域名、家庭/服务器私密 IP、内网私密服务子域清单、密钥、Token 或账号凭据。
@@ -22,6 +22,7 @@
 | :--- | :--- | :--- | :--- |
 | `Direct.list` | 第 1 层 | 自用直连规则集（全端共享） | `https://raw.githubusercontent.com/Nana2222/Rules/main/Direct.list` |
 | `ProxyLite.list` | 第 1 层 | 自用轻量代理规则集（全端共享） | `https://raw.githubusercontent.com/Nana2222/Rules/main/ProxyLite.list` |
+| `RejectPCDN.list` | 第 2 层 | 四端共用垃圾 PCDN/MCDN 纯域名黑名单（供三端 Mihomo 通过 `Clash.yaml` 统一继承，与手机端 `MyAppOptimize.lpx` 保持同源口径；遵循「宁缺毋滥、抓包实锤才加」原则） | `https://raw.githubusercontent.com/Nana2222/Rules/main/RejectPCDN.list` |
 | `MyAppOptimize.lpx` | 第 2 层 | Loon 自用 App 体验优化插件（当前含全 App 通用禁用 QUIC `PROTOCOL,QUIC,REJECT` + B 站屏蔽 MCDN/PCDN 域名与明文分片拦截） | `https://raw.githubusercontent.com/Nana2222/Rules/main/MyAppOptimize.lpx` |
 
 > 仓库内其余历史文件保持原样保留，不作删改以兼容旧引用。
@@ -58,4 +59,5 @@ OR,((DOMAIN,dns.weixin.qq.com.cn),(DOMAIN,aedns.weixin.qq.com),(DOMAIN,wxsnsdyth
 
 1. **编码与换行**：全部 `.list` 与 `.lpx` 文件统一使用 **UTF-8（无 BOM）+ LF** 换行。
 2. **注释规范**：每次新增规则或插件分组，必须附带 `# 日期 + 用途/原因` 中文注释，便于后续审计与清理。
-3. **验证要求**：修改 `Direct.list` / `ProxyLite.list` 后需核对规则条目集合无意外增删，并在 Mihomo 旁路由热刷验证规则计数与日志零告警；修改 `.lpx` 后需通过 Loon 语法验证再发布。
+3. **验证要求**：修改 `Direct.list` / `ProxyLite.list` / `RejectPCDN.list` 后需核对规则条目集合无意外增删，并在 Mihomo 旁路由热刷验证规则计数与日志零告警；修改 `.lpx` 后需通过 Loon 语法验证再发布。
+4. **PCDN 黑名单收录原则**：`RejectPCDN.list` 严格遵循**宁缺毋滥、抓包实锤才加**原则，仅收录抓包确认跨网超时或劣化且零误伤的纯域名，禁止盲目引入大型第三方 PCDN 黑名单，避免误杀正常视频或直播业务。

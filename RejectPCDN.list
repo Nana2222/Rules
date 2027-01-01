@@ -1,0 +1,8 @@
+# 四端共用垃圾 PCDN/MCDN 纯域名黑名单（宁缺毋滥，仅收录抓包实锤且零误伤的域名）
+# 维护原则：禁止盲目引入大型第三方 PCDN 黑名单，避免误杀正常视频/直播
+
+# === B站（Bilibili）MCDN/PCDN 跨网垃圾域名（2027-01-01）===
+# 原因：跨网家宽节点频繁超时 15-27s，秒拒后自动回退官方 upos-sz-mirror*.bilivideo.com CDN
+DOMAIN-SUFFIX,mcdn.bilivideo.cn
+DOMAIN-SUFFIX,mcdn.bilivideo.com
+DOMAIN-SUFFIX,szbdyd.com
