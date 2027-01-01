@@ -22,3 +22,6 @@ DOMAIN-SUFFIX,kelee.one
 DOMAIN,edge.lihuadaju.dpdns.org
 DOMAIN,cdn.lihuadaju.dpdns.org
 DOMAIN,derp-vmiss.lihuadaju.dpdns.org
+
+# 国内云服务
+DOMAIN-SUFFIX,aliyuncs.com
