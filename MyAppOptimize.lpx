@@ -1,11 +1,15 @@
 #!name = 自用App体验优化
-#!desc = 屏蔽国内主流 App 垃圾 PCDN/MCDN 节点与体验降级源（纯规则/明文 HTTP 拦截，零 MITM、零脚本，按需一键开关）
+#!desc = 全 App 禁用 QUIC 防黑洞 + 屏蔽国内主流 App 垃圾 PCDN/MCDN 节点（纯规则/明文 HTTP 拦截，零 MITM、零脚本，按需一键开关）
 #!author = Nana2222
 #!homepage = https://github.com/Nana2222/Rules
 #!date = 2027-01-01
 #!tag = 自用优化
 
 [Rule]
+# === 全 App 通用：禁用 QUIC（HTTP/3）强制 0ms 降级 TCP（2027-01-01）===
+# 原因：解决家里 Wi-Fi 走旁路由时海外 App QUIC 黑洞卡顿；仅匹配 HTTP/3 QUIC，不伤 Tailscale WireGuard/语音通话/DoH3，外出 5G 零 DNS 泄露
+PROTOCOL,QUIC,REJECT
+
 # === B站（Bilibili）屏蔽 MCDN/PCDN 垃圾域名（2027-01-01）===
 # 原因：B 站优先下发跨网家宽 PCDN/MCDN 导致视频频繁卡顿 15-27s，秒拒后 1ms 自动回退官方 upos-sz-mirror*.bilivideo.com CDN
 DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
