@@ -36,3 +36,8 @@ DOMAIN,derp-vmiss.lihuadaju.dpdns.org
 # === 5. 国内云服务补漏直连（2027-01-01）===
 # 用途：阿里云 OSS/CDN 及 API 走直连，避免上游规则集漏判绕行代理
 DOMAIN-SUFFIX,aliyuncs.com
+
+# === 6. Apple iCloud 与 CloudKit 直连（2027-01-02）===
+# 用途：统一 iCloud/CloudKit 走直连，避免与国内云上贵州域名跨区劈叉，同时保留 App Store 走代理
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,apple-cloudkit.com
