@@ -24,3 +24,15 @@ DOMAIN-SUFFIX,orca.dev
 DOMAIN-SUFFIX,orca.sh
 DOMAIN-SUFFIX,onorca.dev
 DOMAIN-SUFFIX,open-meteo.com
+
+# === 5. Apple 极小受限代理集（2027-01-02，对标 Loon Apple 代理）===
+# 用途：Apple 默认走直连后，仅保留真正受限/需代理的极小 Apple 域名集
+DOMAIN-SUFFIX,testflight.apple.com
+DOMAIN-SUFFIX,beta.itunes.apple.com
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,cp4.cloudflare.com
+DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
+DOMAIN-SUFFIX,developer.apple.com
+DOMAIN-SUFFIX,apple.news
